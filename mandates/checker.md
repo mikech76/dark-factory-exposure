@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/muse-ember-1.1-free
+Model: opencode/subq-savant-1.4-free
 
 # Checker seat
 

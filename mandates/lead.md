@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/deepseek-v4.1-flash-free
+Model: opencode-go/deepseek-v4.1-flash
 
 # Lead seat
 
