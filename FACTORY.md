@@ -47,10 +47,23 @@ The mandates in `mandates/` describe only how each seat works - nothing about th
 - Models: lead and builder opencode-go/deepseek-v4.1-flash (list price $0.15 per
   million input tokens, $0.60 per million output tokens), checker
   opencode/subq-savant-1.4-free (free tier); all effort high.
-- Token usage: see `usage.json`. It is empty: every seat runs OpenCode, and
-  `harness usage` reads only Claude Code and Codex session logs; `band usage`
-  recorded no agent-session UUIDs for these seats. The models are listed above and
-  the complete room log (7665 messages) is in `room.json`.
+- Token usage (`usage.json` is empty: every seat runs OpenCode, and `harness usage`
+  reads only Claude Code and Codex session logs; `band usage` recorded no
+  agent-session UUIDs for these seats). Measured from the local OpenCode session
+  database for the 66 sessions in the result repository between 05:30 and 15:46 UTC
+  on 18 December (the cost column is 0 for the free models):
+  - input excluding cached context: 3.0M tokens; cached context reads: 114.6M
+    (total input 117.6M); output: 0.38M; reasoning: 0.56M.
+  - by model: opencode-go/deepseek-v4.1-flash, 28 sessions, 1.7M input +
+    82.1M cache read; opencode/deepseek-v4.1-flash-free, 13 sessions, 0.73M +
+    18.6M; opencode/subq-savant-1.4-free, 16 sessions, 0.55M + 13.9M.
+  - most of the input is cache reads because each seat resends the conversation
+    context on every step.
+  - what it would cost at list prices if all of it were billed: about $2.4 at
+    DeepSeek prices ($0.15/M input, $0.60/M output, cached input cheaper), about
+    $16 for a $1/$5 model, about $49 for a $3/$15 model - for 9 h 43 min of
+    wall-clock work.
+- The complete room log (7665 messages) is in `room.json`.
 
 ## How the factory catches bad results
 
