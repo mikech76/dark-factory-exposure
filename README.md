@@ -24,3 +24,11 @@ See the `RUN.md` inside each stage folder. Every service is a single container:
 ## Checking a stage with the harness
 
     python -m harness run --track exposure --repo <this repo> --stage N --out <new dir>
+
+## Follow-up work
+
+After stage 4 was accepted at `a449265`, the same factory was run in separate
+worktrees to compare process variants (test-first brief, minimal brief, skills
+pack, dictionary-first, combined). Those runs did not change `stage-1/` to
+`stage-4/`; the accepted stage 4 remains `a449265` and the stage folders are
+byte-identical to their acceptance revisions.
